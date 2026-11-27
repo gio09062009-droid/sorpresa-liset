@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#170d29">
+<title>Una sorpresa para Liset 💗</title>
+<style>
+:root{color-scheme:dark;--pink:#ffb9e8;--violet:#c9a2ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 35%,#45235e 0%,#211333 42%,#100a1b 100%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+body:before,body:after{content:"";position:fixed;inset:-30%;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 70% 20%,#ffd9f5 50%,transparent 60%),radial-gradient(2px 2px at 80% 75%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 35% 80%,#e6caff 50%,transparent 60%);background-size:230px 210px;opacity:.55;animation:twinkle 5s ease-in-out infinite alternate}
+body:after{transform:translate(60px,35px);opacity:.3;animation-delay:-2s}
+@keyframes twinkle{to{opacity:.9;transform:translateY(-12px)}}
+main{width:min(100%,520px);text-align:center;position:relative;z-index:1}
+h1{font-size:clamp(2rem,8vw,3.2rem);margin:0 0 14px;color:#ffe0f5;text-shadow:0 0 25px #e77bce66}
+.message{font-size:clamp(1.05rem,4vw,1.3rem);line-height:1.65;color:#fff0fb;margin:0 auto 18px}
+.signature{color:#f4c7ff;font-size:1.05rem;margin:0 0 28px}
+.gift-button{border:0;background:transparent;padding:12px;cursor:pointer;touch-action:manipulation;outline-offset:8px}
+.gift{width:190px;height:165px;position:relative;margin:0 auto;filter:drop-shadow(0 14px 25px #05020b99);transition:transform .25s}
+.gift-button:active .gift{transform:scale(.96)}
+.box{position:absolute;bottom:0;left:13px;width:164px;height:105px;border-radius:8px 8px 15px 15px;background:linear-gradient(110deg,#b92f91,#ed69bd 48%,#a92b8d);border:2px solid #ffc5ec}
+.box:before{content:"";position:absolute;left:66px;top:0;width:27px;height:100%;background:linear-gradient(90deg,#ffe0a4,#fff0c8,#e8a8ff)}
+.lid{position:absolute;left:3px;top:42px;width:184px;height:35px;border-radius:8px;background:linear-gradient(110deg,#d84aa8,#ff9bdc,#bd3b9b);border:2px solid #ffd0ef;z-index:3;transform-origin:15% 100%}
+.lid:after{content:"";position:absolute;left:76px;top:0;width:27px;height:100%;background:#ffe5ad}
+.bow{position:absolute;top:8px;left:69px;width:52px;height:35px;z-index:4}
+.bow:before,.bow:after{content:"";position:absolute;width:29px;height:23px;border:7px solid #ffe5ad;border-radius:80% 80% 20% 80%;transform:rotate(25deg)}
+.bow:after{left:22px;transform:scaleX(-1) rotate(25deg)}
+.spark{position:absolute;color:#ffe7a8;font-size:23px;opacity:0}
+.opening .lid{animation:lidOpen 1.1s .15s forwards}
+.opening .bow{animation:bowFly .7s forwards}
+.opening .box{animation:boxGlow 1.3s .7s forwards}
+.opening .spark{animation:sparkle 1s .9s forwards}
+@keyframes lidOpen{to{transform:translate(-5px,-85px) rotate(-24deg);opacity:0}}
+@keyframes bowFly{to{transform:translate(65px,-65px) rotate(45deg);opacity:0}}
+@keyframes boxGlow{50%{filter:brightness(1.9);box-shadow:0 0 45px #ffb8ec}to{filter:brightness(1.25)}}
+@keyframes sparkle{to{opacity:1;transform:translateY(-55px) scale(1.5)}}
+#videoSection{display:none;animation:fade .9s ease both}
+#videoSection.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+video{width:100%;max-height:65svh;border-radius:18px;background:#08050e;box-shadow:0 0 35px #e98bd866;display:block}
+#playBtn{display:none;margin:14px auto 0;border:1px solid #f8c7ec;background:#a83d91;color:white;padding:12px 20px;border-radius:999px;font-size:1rem}
+#playBtn.show{display:inline-block}
+#giftSection.hidden{display:none}
+.footer{font-size:.8rem;color:#cdb8dd;margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+<section id="giftSection">
+  <p class="message">Que lo cumplas feliz Liset te quiere tu amigo Giovanni, que la pases bien :3</p>
+  <button class="gift-button" id="giftButton" aria-label="Abrir el regalo">
+    <div class="gift" id="gift">
+      <span class="spark" style="left:-4px;top:55px">✦</span>
+      <span class="spark" style="right:-8px;top:42px">✧</span>
+      <span class="spark" style="left:80px;top:-5px">✦</span>
+      <div class="box"></div><div class="lid"></div><div class="bow"></div>
+    </div>
+  </button>
+</section>
+<section id="videoSection">
+  <h1>¡Feliz cumpleaños, Liset! 🎂</h1>
+  <video id="birthdayVideo" controls playsinline preload="auto">
+    <source src="cumple-liset.mp4" type="video/mp4">
+    Tu navegador no puede reproducir este video.
+  </video>
+  <button id="playBtn">▶ Reproducir video con sonido</button>
+  <p class="signature">¡Que tengas un día hermoso! 💗</p>
+</section>
+</main>
+<script>
+const giftButton=document.getElementById('giftButton');
+const gift=document.getElementById('gift');
+const giftSection=document.getElementById('giftSection');
+const videoSection=document.getElementById('videoSection');
+const video=document.getElementById('birthdayVideo');
+const playBtn=document.getElementById('playBtn');
+let opened=false;
+giftButton.addEventListener('click',()=>{
+  if(opened)return;
+  opened=true;
+  giftButton.disabled=true;
+  gift.classList.add('opening');
+  setTimeout(()=>{
+    giftSection.classList.add('hidden');
+    videoSection.classList.add('show');
+    video.currentTime=0;
+    const attempt=video.play();
+    if(attempt && typeof attempt.then==='function'){
+      attempt.then(()=>{playBtn.classList.remove('show')})
+      .catch(()=>{playBtn.classList.add('show')});
+    }
+  },3000);
+});
+playBtn.addEventListener('click',()=>{
+  video.muted=false;
+  video.play().then(()=>playBtn.classList.remove('show')).catch(()=>{});
+});
+</script>
+</body>
+</html>
